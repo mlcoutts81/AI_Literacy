@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A.I. Literacy in Scottish Education - A Technical Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        scottish: {
+                            50: '#f0f4f8',
+                            100: '#dbe3ee',
+                            200: '#bdcbe1',
+                            300: '#92acd0',
+                            400: '#648abc',
+                            500: '#466ea2',
+                            600: '#355684',
+                            700: '#2c466c',
+                            800: '#263c5a',
+                            900: '#23344d',
+                            950: '#151e2e',
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-scottish-100 selection:text-scottish-900">
+
+    <!-- TOP HEADER / BANNER -->
+    <header class="relative bg-gradient-to-br from-scottish-950 via-scottish-900 to-slate-900 text-white overflow-hidden border-b border-scottish-800 no-print">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#3b82f6_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        <!-- Decorative subtle Saltire (Scottish Flag influence) background accent -->
+        <div class="absolute right-0 bottom-0 top-0 w-1/3 bg-gradient-to-l from-scottish-700/10 to-transparent pointer-events-none transform skew-x-12"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="max-w-3xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-scottish-500/20 text-scottish-300 border border-scottish-500/30 mb-4 tracking-wide uppercase">
+                        Technical Curriculum Framework
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight font-serif">
+                        A.I. Literacy in Scottish Education
+                    </h1>
+                    <p class="mt-3 text-lg text-slate-300 font-light leading-relaxed max-w-2xl">
+                        An interactive technical guide mapping conceptual foundations, core knowledge, and practical skills from Early Level to Fourth Level.
+                    </p>
+                </div>
+                <div class="flex flex-row md:flex-col gap-3 shrink-0">
+                    <button onclick="scrollToBuilder()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-white text-scottish-900 hover:bg-slate-100 transition shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-scottish-950">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Personalised Guide Builder (<span id="cart-count-badge">0</span>)
+                    </button>
+                    <a href="#framework" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-scottish-800 text-slate-200 hover:text-white hover:bg-scottish-700 transition border border-scottish-700/50">
+                        Explore Framework Matrix
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
+        
+        <!-- INTRO & METHODOLOGY EXPANDABLE -->
+        <section class="mb-8 no-print">
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="p-6">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center justify-between cursor-pointer" onclick="toggleIntro()">
+                        <span class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-scottish-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            About the Framework & the KDU Model
+                        </span>
+                        <svg id="intro-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                    </h2>
+                    <div id="intro-content" class="mt-4 text-slate-600 space-y-4 text-sm leading-relaxed border-t border-slate-100 pt-4">
+                        <p>
+                            Designed specifically for the Scottish educational ecosystem, this <strong>A.I. Technical Framework</strong> helps bridge the gap between abstract computer science concepts and everyday classroom implementation. It covers learners' progression from <strong>Early Level (Pre-school/P1)</strong> up to <strong>Fourth Level (S1–S3)</strong>.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                            <div class="p-4 rounded-lg bg-sky-50 border border-sky-100">
+                                <div class="flex items-center gap-2 font-semibold text-sky-900 mb-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+                                    Understand (Conceptual Foundation)
+                                </div>
+                                <p class="text-xs text-sky-800">Big ideas, design considerations, ethics, environmental impacts, and societal implications that shape critical thinking about AI systems.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-amber-50 border border-amber-100">
+                                <div class="flex items-center gap-2 font-semibold text-amber-900 mb-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                                    Know (Technical Knowledge)
+                                </div>
+                                <p class="text-xs text-amber-800">Inherent technical definitions, structure of data, mechanics of machine learning, algorithms, and rules undergirding automated systems.</p>
+                            </div>
+                            <div class="p-4 rounded-lg bg-rose-50 border border-rose-100">
+                                <div class="flex items-center gap-2 font-semibold text-rose-900 mb-2">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    Do (Practical Actions)
+                                </div>
+                                <p class="text-xs text-rose-800">Applied skills, prompt engineering, testing models, system development, critical evaluations, and collaborative creations with technology.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRAMEWORK SECTION -->
+        <section id="framework" class="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+            
+            <!-- STICKY FILTERS PANEL -->
+            <div class="lg:col-span-1 bg-white rounded-xl shadow-sm border border-slate-200 p-5 lg:sticky lg:top-6 space-y-6 no-print">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                        <svg class="w-4 h-4 text-scottish-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        Filter Criteria
+                    </h3>
+                    <button onclick="resetFilters()" class="text-xs text-scottish-600 hover:text-scottish-800 font-medium hover:underline">
+                        Reset All
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider" for="search">Keyword Search</label>
+                    <div class="relative">
+                        <input type="text" id="search" placeholder="e.g. data, bias, prompt..." oninput="applyFilters()" class="w-full px-3 py-2 pl-9 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-scottish-500 focus:border-scottish-500 bg-slate-50">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+
+                <!-- Curricular Level Filter -->
+                <div class="space-y-2">
+                    <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Curricular Level</span>
+                    <div class="space-y-1.5" id="level-filters">
+                        <!-- Dynamic Checkboxes -->
+                    </div>
+                </div>
+
+                <!-- Category KDU Filter -->
+                <div class="space-y-2">
+                    <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Category (KDU)</span>
+                    <div class="grid grid-cols-1 gap-2" id="category-filters">
+                        <!-- Dynamic Pill Selectors -->
+                    </div>
+                </div>
+
+                <!-- Element Tags -->
+                <div class="space-y-2">
+                    <span class="block text-xs font-bold text-slate-700 uppercase tracking-wider">Themes / Elements</span>
+                    <div class="flex flex-wrap gap-1 max-h-48 overflow-y-auto custom-scrollbar pr-1" id="element-filters">
+                        <!-- Dynamic list of unique elements as tags -->
+                    </div>
+                </div>
+
+                <!-- Export Statistics Summary -->
+                <div class="pt-4 border-t border-slate-100 text-xs text-slate-500">
+                    Showing <span id="matching-count" class="font-bold text-slate-700">0</span> of <span id="total-count">0</span> frameworks indicators.
+                </div>
+            </div>
+
+            <!-- CURRICULAR CONTENT GRID -->
+            <div class="lg:col-span-3 space-y-8">
+                
+                <!-- Dynamic Summary Banner per Selected Level -->
+                <div id="level-summaries-container" class="space-y-3 no-print">
+                    <!-- Summaries go here -->
+                </div>
+
+                <!-- Output Controls & View Toggle -->
+                <div class="flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-slate-200 no-print">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-semibold text-slate-500">View:</span>
+                        <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                            <button onclick="changeView('grid')" id="btn-view-grid" class="px-3 py-1 rounded-md text-xs font-medium transition bg-white text-scottish-800 shadow-sm">
+                                Card Grid
+                            </button>
+                            <button onclick="changeView('table')" id="btn-view-table" class="px-3 py-1 rounded-md text-xs font-medium transition text-slate-600 hover:text-slate-900">
+                                Tabular Matrix
+                            </button>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="addAllToBuilder()" class="text-xs font-medium text-scottish-600 hover:text-scottish-800 bg-scottish-50 px-2.5 py-1.5 rounded-md hover:bg-scottish-100 transition">
+                            Add All Filtered to Builder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Core Dynamic Matrix Area -->
+                <div id="framework-target-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Dynamic Grid output -->
+                </div>
+
+                <div id="framework-target-table" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto custom-scrollbar">
+                    <!-- Dynamic Table output -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONALISED GUIDE BUILDER SECTION -->
+        <section id="custom-builder" class="mt-16 border-t border-slate-200 pt-12 max-w-5xl mx-auto">
+            <div class="bg-gradient-to-br from-slate-900 to-scottish-950 text-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="p-6 sm:p-10 border-b border-scottish-800">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 mb-2">
+                                Workspace Tool
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-bold font-serif">Curriculum Guide & Lesson Planner</h2>
+                            <p class="text-sm text-slate-400 mt-1 max-w-xl">
+                                Select specific outcomes, competencies, and conceptual statements above to compile, customise, and export your personal curriculum resources.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="exportGuide('markdown')" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 transition rounded-lg text-xs font-bold flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                                Export MD
+                            </button>
+                            <button onclick="exportGuide('json')" class="px-4 py-2 bg-scottish-700 hover:bg-scottish-600 transition rounded-lg text-xs font-bold flex items-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                                Export JSON
+                            </button>
+                            <button onclick="window.print()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 transition rounded-lg text-xs font-bold flex items-center gap-1.5 border border-slate-700">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                                Print Page
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-10 space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1" for="builder-title">Document Title</label>
+                            <input type="text" id="builder-title" value="My AI Literacy Curriculum Guide" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1" for="builder-meta">Author / Target Group</label>
+                            <input type="text" id="builder-meta" placeholder="e.g., Primary 6 class - Term 2 planning" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Builder Cards Target -->
+                    <div id="builder-cards-container" class="space-y-4 pt-4">
+                        <!-- Custom selected indicator blocks with note options -->
+                        <div class="text-center py-12 text-slate-400 border border-dashed border-slate-800 rounded-xl">
+                            <svg class="w-10 h-10 mx-auto text-slate-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                            <p class="text-sm font-semibold">Your Builder is empty</p>
+                            <p class="text-xs text-slate-500 mt-1">Select outcomes from the framework matrix to assemble your custom resource.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PRINT ONLY VIEW DOCUMENT -->
+    <div class="print-only hidden p-10">
+        <h1 id="print-doc-title" class="text-4xl font-extrabold text-slate-900 font-serif mb-2"></h1>
+        <p id="print-doc-meta" class="text-sm text-slate-600 border-b border-slate-300 pb-4 mb-6"></p>
+        <div id="print-doc-content" class="space-y-6"></div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 mt-16 border-t border-slate-800 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <p class="text-sm">
+                Designed to support implementation of the Scottish Curriculum for Excellence guidelines on Artificial Intelligence.
+            </p>
+            <p class="text-xs text-slate-500">
+                A.I. Literacy in Scottish Education - A Technical Guide | Built for deployment on GitHub Pages.
+            </p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT & DATA STORAGE -->
+    <script>
+        // The complete framework dataset meticulously built from original frameworks
+        const frameworkData = [
+            // --- EARLY LEVEL ---
+            { level: "Early Level", category: "Summary", element: "Focus Statement", description: "Understanding at this level focuses on the basic existence of systems and the human role in creating them." },
+            { level: "Early Level", category: "Understand", element: "Human-Made Systems", description: "Understand that technology is made by people (such as engineers) for specific purposes and that digital devices are computer systems made of different parts." },
+            { level: "Early Level", category: "Understand", element: "Cause and Effect", description: "Understand the basic logic of technology, where devices respond to human instructions (inputs) to produce results (outputs)." },
+            { level: "Early Level", category: "Understand", element: "Design and Creativity", description: "Understand that design ideas can be imagined and explored to create new things or change existing ones." },
+            { level: "Early Level", category: "Understand", element: "Resource and Power Awareness", description: "Understand that \"everything is made from something\" and that technology uses power which should be conserved." },
+            { level: "Early Level", category: "Understand", element: "Digital Rights and Privacy", description: "Understand that personal devices can be protected and that capturing or sharing media requires the permission of others." },
+            
+            { level: "Early Level", category: "Know", element: "Device Components", description: "Know that digital technology is made up of different parts that respond to inputs like hands and voice." },
+            { level: "Early Level", category: "Know", element: "Security Basics", description: "Know that devices can be secured with passcodes, passwords, or passkeys, and that a \"three random word\" password is a strong choice." },
+            { level: "Early Level", category: "Know", element: "Materials and Waste", description: "Know that materials can be natural or man-made and that they can be reused or recycled to reduce waste." },
+            { level: "Early Level", category: "Know", element: "Digital Consent", description: "Know that capturing and sharing media (like photos or audio) requires asking for consent." },
+            { level: "Early Level", category: "Know", element: "Instructions", description: "Know that special instructions are used to tell digital devices and programmable toys what to do." },
+            
+            { level: "Early Level", category: "Do", element: "Tinkering and Exploration", description: "Experiment with a variety of materials and technologies to discover how they work and what they can do." },
+            { level: "Early Level", category: "Do", element: "Controlling Technology", description: "Use different instructions and actions, such as buttons, directional cards, or voice commands, to control programmable toys and other technologies." },
+            { level: "Early Level", category: "Do", element: "Data Observation", description: "Explore the world by looking and asking questions, using senses to identify categories and commonalities (such as color or shape), and capturing photos to notice patterns." },
+            { level: "Early Level", category: "Do", element: "Security Practices", description: "Practice locking and unlocking mechanisms (like padlocks or seatbelts) and lock digital devices when they are not being used." },
+            { level: "Early Level", category: "Do", element: "Creative Representation", description: "Express design ideas through visual, physical, and digital representations, and use digital media to bring those ideas to life." },
+            { level: "Early Level", category: "Do", element: "AI Awareness", description: "Talk about AI news stories with a teacher to begin developing a general understanding of how this technology appears in the world." },
+            { level: "Early Level", category: "Do", element: "Sustainability Actions", description: "Look for materials to reuse instead of selecting new ones and turn off technology to save power." },
+
+            // --- FIRST LEVEL ---
+            { level: "First Level", category: "Summary", element: "Focus Statement", description: "Understanding at this level focuses on the basic nature of digital systems as human-made tools that respond to instructions." },
+            { level: "First Level", category: "Understand", element: "Systems & Instructions", description: "Understand that digital devices are computer systems made of hardware that run on instructions provided by software." },
+            { level: "First Level", category: "Understand", element: "AI as an Imitator", description: "Understand that Artificial Intelligence is a technology designed by people to copy \"intelligent\" behavior, such as making decisions or producing language." },
+            { level: "First Level", category: "Understand", element: "Learning from Data", description: "Understand the basic concept that while humans learn from experience, AI models \"learn\" by identifying patterns in large amounts of data." },
+            { level: "First Level", category: "Understand", element: "Human-Centric Design", description: "Understand that being open-minded and creative is required to invent new ideas to solve problems, and that technology is made by people for specific purposes." },
+            { level: "First Level", category: "Understand", element: "Resource Awareness", description: "Understand that making new technology requires raw resources from the Earth and that this causes environmental damage." },
+            
+            { level: "First Level", category: "Know", element: "Computer Components", description: "Know that common devices (tablets, phones, laptops) are computer systems consisting of hardware and software." },
+            { level: "First Level", category: "Know", element: "Inputs & Outputs", description: "Know that technology responds to an input (like a voice command or button press) by producing an output." },
+            { level: "First Level", category: "Know", element: "AI Learning Basics", description: "Know that computers learn differently than people do." },
+            { level: "First Level", category: "Know", element: "Reliability", description: "Know that output from AI tools is not always correct and can sometimes be mistaken." },
+            { level: "First Level", category: "Know", element: "Digital Security", description: "Know that passwords (ideally three random words) and passcodes are used to authenticate users and keep devices secure." },
+            { level: "First Level", category: "Know", element: "Environmental Impact", description: "Know that resources used for technology could and should be reduced, reused, or recycled to protect the planet." },
+            
+            { level: "First Level", category: "Do", element: "Exploration & Tinkering", description: "Explore and experiment (tinker) with different technologies to discover how they work and provide simple explanations of their use." },
+            { level: "First Level", category: "Do", element: "Training Computers", description: "Demonstrate how to train a computer to recognize something (e.g., using simple \"sweet computer\" models or basic classification tasks)." },
+            { level: "First Level", category: "Do", element: "Identifying Data Issues", description: "Examine a labeled dataset to identify problems that might lead a computer to make an incorrect prediction." },
+            { level: "First Level", category: "Do", element: "Discussing AI News", description: "Contribute to discussions about current news items involving AI to develop general awareness of the technology." },
+            { level: "First Level", category: "Do", element: "Guided AI Usage", description: "Use age-appropriate AI tools for learning tasks while strictly guided by a teacher, remaining aware that the output may be incorrect." },
+            { level: "First Level", category: "Do", element: "Prompting Basics", description: "Construct simple, specific prompts for a digital tool with the direct assistance of a teacher." },
+            { level: "First Level", category: "Do", element: "Communicating Concerns", description: "Identify which teacher to talk to if a digital tool produces content that is inappropriate or upsetting." },
+            { level: "First Level", category: "Do", element: "Iterative Problem Solving", description: "Predict the steps needed to solve a challenge, test the idea, and identify what is or isn't working to make improvements." },
+
+            // --- SECOND LEVEL ---
+            { level: "Second Level", category: "Summary", element: "Focus Statement", description: "Understanding at this level moves from simple cause-and-effect to recognizing AI as a data-driven system with societal implications." },
+            { level: "Second Level", category: "Understand", element: "AI as a Statistical Tool", description: "Understand that AI is a machine and not a person; it uses machine learning to compare large data sets to make predictions but does not \"understand\" or \"imagine\" in a human sense." },
+            { level: "Second Level", category: "Understand", element: "Systems & Data", description: "Understand that computer systems, including AI, are made of connected parts that take inputs, process them based on rules or patterns, and produce outputs." },
+            { level: "Second Level", category: "Understand", element: "Ethics & Rights", description: "Understand that while AI can help people, it can also affect lives and choices in different ways, making it essential to consider fairness, digital rights, and the environmental impact of large data centres." },
+            { level: "Second Level", category: "Understand", element: "Reliability", description: "Understand that GenAI output is not a database of verified facts but a statistical model that predicts the next likely word or pixel, meaning it can be biased, incorrect, or \"hallucinate\"." },
+            
+            { level: "Second Level", category: "Know", element: "Definition of AI", description: "Know that AI is a form of computer system that uses large amounts of data to generate outputs such as text, images, or calculations." },
+            { level: "Second Level", category: "Know", element: "Generative vs. Non-Generative", description: "Know that Generative AI (like ChatGPT) creates new content from prompts, while non-generative AI (like face unlock or recommendation systems) responds to patterns without creating new media." },
+            { level: "Second Level", category: "Know", element: "The Training Process", description: "Know that AI models are trained on vast amounts of digital data (articles, images, etc.) from the internet." },
+            { level: "Second Level", category: "Know", element: "Environmental Cost", description: "Know that AI requires massive amounts of electricity and water to power and cool the data centres where models are trained and run." },
+            { level: "Second Level", category: "Know", element: "Prompts & Instructions", description: "Know that a \"prompt\" is the specific instruction or question given by a user to guide the AI's output." },
+            { level: "Second Level", category: "Know", element: "Digital Rights", description: "Know that users have digital rights and responsibilities, including the right to privacy and the need for consent when capturing or sharing media." },
+            
+            { level: "Second Level", category: "Do", element: "Using AI Tools", description: "Use age-appropriate GenAI tools (with teacher guidance) for simple tasks like generating images, translating text, or summarising content." },
+            { level: "Second Level", category: "Do", element: "Prompt Engineering", description: "Construct specific and detailed prompts to guide AI output, and learn to change prompts to see how the result changes." },
+            { level: "Second Level", category: "Do", element: "Fact-Checking & Critical Thinking", description: "Identify potentially false information in AI output and verify it against credible, human-verified sources." },
+            { level: "Second Level", category: "Do", element: "Training Models", description: "Use simple, accessible software (like Teachable Machine) to train a classification model to recognise patterns or objects and then test its accuracy." },
+            { level: "Second Level", category: "Do", element: "Ethical Evaluation", description: "Discuss the pros and cons of AI solutions, asking questions about who the tool helps, who it might disadvantage, and whether it is fair." },
+            { level: "Second Level", category: "Do", element: "Problem Solving", description: "Use GenAI as a \"thinking partner\" to brainstorm ideas for projects or to help calculate estimates for practical number problems, such as area or volume." },
+            { level: "Second Level", category: "Do", element: "Safety & Accountability", description: "Identify which teacher to talk to if an AI tool produces upsetting or inappropriate content, and acknowledge GenAI as a source when it has been used." },
+            { level: "Second Level", category: "Do", element: "Creative Iteration", description: "Use block code to create interactive elements in a digital system and imagine how automated systems might be used in daily life." },
+
+            // --- THIRD LEVEL ---
+            { level: "Third Level", category: "Summary", element: "Focus Statement", description: "Understanding at this level focuses on the complexity of AI as an interconnected system with significant ethical, societal, and environmental dependencies." },
+            { level: "Third Level", category: "Understand", element: "Iterative Design & AI Prototypes", description: "Understand that ideas are created through an iterative process of identifying needs, creating, and testing, and that generative AI tools can be used to rapidly iterate high-fidelity prototypes." },
+            { level: "Third Level", category: "Understand", element: "System Interdependency", description: "Understand that systems are made of components including people, processes, and resources, and that AI systems specifically rely on high-performance hardware, data centres, and cloud infrastructure." },
+            { level: "Third Level", category: "Understand", element: "Shared Responsibility", description: "Understand that responsibility for AI systems is shared between designers (who build them), companies (who set rules), and users (who provide data and interact with them." },
+            { level: "Third Level", category: "Understand", element: "Ethical Frameworks", description: "Understand that digital and AI systems should be evaluated based on whether they are fair, transparent, accountable, safe, sustainable, and respect privacy." },
+            { level: "Third Level", category: "Understand", element: "Data Reliability", description: "Understand that data is valuable and that its source, patterns, and structure (probabilistic vs. deterministic) influence how reliable it is for making predictions or decisions." },
+            { level: "Third Level", category: "Understand", element: "Societal & Environmental Balance", description: "Understand that designing and using AI products requires balancing benefits for people with the need to protect the environment (considering power and water consumption) and support communities." },
+            
+            { level: "Third Level", category: "Know", element: "Machine Learning Types", description: "Know the difference between supervised, unsupervised, and reinforcement learning algorithms." },
+            { level: "Third Level", category: "Know", element: "GenAI Development Phases", description: "Know the four phases of Generative AI model development: training, tuning, generation, and improvement." },
+            { level: "Third Level", category: "Know", element: "Training Data & Bias", description: "Know that the quality and balance of a dataset determine how well an AI works, and that unbalanced datasets can lead to biased or inaccurate outputs." },
+            { level: "Third Level", category: "Know", element: "Frontier Technologies", description: "Know that advances in computing power enable \"frontier technologies\" like generative AI, self-driving vehicles, and smart wearables which affect everyday life." },
+            { level: "Third Level", category: "Know", element: "Hardware Dependencies", description: "Know that AI systems and automated processes rely on distributed systems such as data centres which have finite resource requirements (energy and materials)." },
+            { level: "Third Level", category: "Know", element: "Prompt Engineering", description: "Know that \"prompts\" are the instructions given to AI and that iterative, strict logical constraints in prompts guide how AI-generated systems behave." },
+            { level: "Third Level", category: "Know", element: "Algorithmic Thinking", description: "Know that algorithms at this level include sequence, branching selection (IF/THEN/ELSE), repetition, and complex conditions using logical operators like AND/OR." },
+            
+            { level: "Third Level", category: "Do", element: "Training & Testing Models", description: "Train and evaluate a classification or prediction model using machine learning on a tabular dataset and explain the difference between training and test data." },
+            { level: "Third Level", category: "Do", element: "Critical Evaluation of Output", description: "Question and evaluate AI-generated outputs by identifying potential mistakes, bias, or misinformation, and verify this information using multiple credible sources." },
+            { level: "Third Level", category: "Do", element: "Iterative Prompting", description: "Iteratively construct, evaluate, and refine effective prompts for age-appropriate AI tools to generate and refine ideas or create prototypes." },
+            { level: "Third Level", category: "Do", element: "AI as a Thinking Partner", description: "Use GenAI as a conversation partner for debating arguments, practicing language skills, or summarizing complex texts to monitor understanding." },
+            { level: "Third Level", category: "Do", element: "Systems & Automation", description: "Build physical computing systems that integrate multiple inputs/outputs and configure rules to automate actions, such as showing or hiding content." },
+            { level: "Third Level", category: "Do", element: "Data Manipulation", description: "Identify and fix errors in a dataset to ensure it is \"clean\" for use and use digital tools to manipulate datasets to answer specific questions." },
+            { level: "Third Level", category: "Do", element: "Rights & Global Comparison", description: "Compare the AI rights and responsibilities of citizens in Scotland with a contrasting society to understand reasons for differences." },
+            { level: "Third Level", category: "Do", element: "Acknowledging AI", description: "Quote from sources appropriately and acknowledge when and how GenAI tools have been used in a project." },
+
+            // --- FOURTH LEVEL ---
+            { level: "Fourth Level", category: "Summary", element: "Focus Statement", description: "Understanding at this level focuses on the systemic nature of AI and the complex balance of ethical, social, and technical trade-offs." },
+            { level: "Fourth Level", category: "Understand", element: "System Dynamics", description: "Understand that technological, social, and digital systems are dynamic networks where behavior and outcomes are shaped by how components (people, hardware, and data) interact with each other." },
+            { level: "Fourth Level", category: "Understand", element: "Data Influence", description: "Understand that the quality, quantity, structure, and classification of data are the primary factors influencing AI analysis, reliability, and the presence of bias." },
+            { level: "Fourth Level", category: "Understand", element: "Ethical Trade-offs", description: "Understand that AI design involves inherent trade-offs, such as balancing accuracy versus fairness or convenience versus privacy." },
+            { level: "Fourth Level", category: "Understand", element: "Distributed Responsibility", description: "Understand that responsibility for AI behavior is distributed across a network of designers (technical decisions), companies (objectives), regulators (laws), and users (data provision)." },
+            { level: "Fourth Level", category: "Understand", element: "Economic & Social Transformation", description: "Understand that AI and automation can transform industries and employment at scale, noting that these changes often impact different social groups unevenly." },
+            
+            { level: "Fourth Level", category: "Know", element: "Model Limitations & Overfitting", description: "Know that \"overfitting\" occurs when a model learns training data too closely and cannot handle new inputs, leading to strong training results but poor real-world performance." },
+            { level: "Fourth Level", category: "Know", element: "Dataset Balance", description: "Know that a balanced dataset includes a fair range of examples, while narrow or skewed data causes AI to learn and repeat biased patterns." },
+            { level: "Fourth Level", category: "Know", element: "Ethical Frameworks", description: "Know the established principles for evaluating AI: fairness, transparency, accountability, safety, privacy, and human control." },
+            { level: "Fourth Level", category: "Know", element: "Infrastructure Impact", description: "Know that AI relies on large-scale infrastructure (data centres and networks) that has cumulative environmental impacts and requires trade-offs in speed and security." },
+            { level: "Fourth Level", category: "Know", element: "Industry Standards", description: "Know that AI is used in industry to speed up tasks like prototyping and code generation, but it requires skilled human oversight to validate logic and ensure security." },
+            { level: "Fourth Level", category: "Know", element: "Frontier Technologies", description: "Know that advanced innovations like autonomous systems and machine learning can create new industries and jobs but require significant investment and ethical consideration." },
+            
+            { level: "Fourth Level", category: "Do", element: "Training & Testing Models", description: "Train the same AI model using different datasets to compare how size and balance affect output, and test narrow models with varied inputs to explain performance failures." },
+            { level: "Fourth Level", category: "Do", element: "Ethical Framework Application", description: "Apply an established ethical framework to evaluate a system in a justified way, making informed judgments on whether it is sustainable or needs to be changed." },
+            { level: "Fourth Level", category: "Do", element: "Advanced Prompt Engineering", description: "Iteratively construct and refine structured prompts to produce specific outputs, such as formatted tables or code in particular programming languages." },
+            { level: "Fourth Level", category: "Do", element: "System Performance Analysis", description: "Analyze how the interaction of hardware and data size influences system performance (e.g., identifying bottlenecks) and suggest technical improvements." },
+            { level: "Fourth Level", category: "Do", element: "Critical Influence Evaluation", description: "Discuss how engagement algorithms influence behavior at scale and shape access to different viewpoints or information." },
+            { level: "Fourth Level", element: "Risk & Privacy Assessment", category: "Do", description: "Identify and explain potential privacy or security vulnerabilities within AI-generated solutions." },
+            { level: "Fourth Level", category: "Do", element: "Responsible Acknowledgement", description: "Make appropriate and responsible use of AI as a source, following regulations and acknowledging its use in work and assessments." }
+        ];
+
+        // State Store
+        let selectedLevels = ["Early Level", "First Level", "Second Level", "Third Level", "Fourth Level"];
+        let selectedCategories = ["Understand", "Know", "Do"];
+        let selectedElements = [];
+        let viewMode = "grid";
+        let builderCart = [];
+
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            initFilters();
+            applyFilters();
+            loadBuilderCart();
+        });
+
+        function toggleIntro() {
+            const content = document.getElementById('intro-content');
+            const chevron = document.getElementById('intro-chevron');
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function initFilters() {
+            // Generate Curricular Level Checkboxes
+            const levels = ["Early Level", "First Level", "Second Level", "Third Level", "Fourth Level"];
+            const levelContainer = document.getElementById('level-filters');
+            levelContainer.innerHTML = levels.map(lvl => `
+                <label class="flex items-center gap-2.5 text-sm font-medium text-slate-700 cursor-pointer group">
+                    <input type="checkbox" value="${lvl}" checked onchange="toggleLevelFilter('${lvl}')" class="rounded border-slate-300 text-scottish-600 focus:ring-scottish-500 w-4 h-4">
+                    <span class="group-hover:text-slate-900 transition">${lvl}</span>
+                </label>
+            `).join('');
+
+            // Generate Categories Multi-selector
+            const cats = ["Understand", "Know", "Do"];
+            const catColors = {
+                "Understand": "bg-sky-100 hover:bg-sky-200 text-sky-800 border-sky-300",
+                "Know": "bg-amber-100 hover:bg-amber-200 text-amber-800 border-amber-300",
+                "Do": "bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300"
+            };
+            const catContainer = document.getElementById('category-filters');
+            catContainer.innerHTML = cats.map(cat => `
+                <button onclick="toggleCategoryFilter('${cat}')" id="cat-pill-${cat}" class="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold border-2 transition ${catColors[cat]}">
+                    <span>${cat}</span>
+                    <span class="w-2 h-2 rounded-full bg-current"></span>
+                </button>
+            `).join('');
+
+            // Generate Element/Theme tags dynamically
+            const uniqueElements = [...new Set(frameworkData.map(item => item.element))].sort();
+            const elemContainer = document.getElementById('element-filters');
+            elemContainer.innerHTML = uniqueElements.map(elem => `
+                <button onclick="toggleElementFilter('${elem}')" id="elem-tag-${elem.replace(/\s+/g, '-')}" class="px-2.5 py-1 rounded-full text-[11px] font-medium border bg-slate-100 border-slate-200 text-slate-600 hover:bg-slate-200 hover:text-slate-900 transition">
+                    ${elem}
+                </button>
+            `).join('');
+
+            // Stats Update
+            document.getElementById('total-count').innerText = frameworkData.filter(i => i.category !== 'Summary').length;
+        }
+
+        // Filter Actions
+        function toggleLevelFilter(lvl) {
+            if (selectedLevels.includes(lvl)) {
+                selectedLevels = selectedLevels.filter(item => item !== lvl);
+            } else {
+                selectedLevels.push(lvl);
+            }
+            applyFilters();
+        }
+
+        function toggleCategoryFilter(cat) {
+            const pill = document.getElementById(`cat-pill-${cat}`);
+            if (selectedCategories.includes(cat)) {
+                selectedCategories = selectedCategories.filter(item => item !== cat);
+                pill.style.opacity = '0.5';
+                pill.style.textDecoration = 'line-through';
+            } else {
+                selectedCategories.push(cat);
+                pill.style.opacity = '1';
+                pill.style.textDecoration = 'none';
+            }
+            applyFilters();
+        }
+
+        function toggleElementFilter(elem) {
+            const tag = document.getElementById(`elem-tag-${elem.replace(/\s+/g, '-')}`);
+            if (selectedElements.includes(elem)) {
+                selectedElements = selectedElements.filter(item => item !== elem);
+                tag.classList.remove('bg-scottish-600', 'text-white', 'border-scottish-700');
+                tag.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-200');
+            } else {
+                selectedElements.push(elem);
+                tag.classList.add('bg-scottish-600', 'text-white', 'border-scottish-700');
+                tag.classList.remove('bg-slate-100', 'text-slate-600', 'border-slate-200');
+            }
+            applyFilters();
+        }
+
+        function resetFilters() {
+            selectedLevels = ["Early Level", "First Level", "Second Level", "Third Level", "Fourth Level"];
+            selectedCategories = ["Understand", "Know", "Do"];
+            selectedElements = [];
+
+            // Reset Level Checkboxes
+            document.querySelectorAll('#level-filters input').forEach(cb => cb.checked = true);
+
+            // Reset Categories
+            document.querySelectorAll('[id^="cat-pill-"]').forEach(pill => {
+                pill.style.opacity = '1';
+                pill.style.textDecoration = 'none';
+            });
+
+            // Reset Elements
+            document.querySelectorAll('[id^="elem-tag-"]').forEach(tag => {
+                tag.classList.remove('bg-scottish-600', 'text-white', 'border-scottish-700');
+                tag.classList.add('bg-slate-100', 'text-slate-600', 'border-slate-200');
+            });
+
+            // Reset Search Box
+            document.getElementById('search').value = "";
+
+            applyFilters();
+        }
+
+        // Apply filters to dataset and render to DOM
+        function applyFilters() {
+            const searchKeyword = document.getElementById('search').value.toLowerCase().trim();
+
+            const filteredData = frameworkData.filter(item => {
+                // Ignore summaries for general matrix cards
+                if (item.category === "Summary") return false;
+
+                const matchLevel = selectedLevels.includes(item.level);
+                const matchCat = selectedCategories.includes(item.category);
+                const matchElement = selectedElements.length === 0 || selectedElements.includes(item.element);
+                const matchKeyword = !searchKeyword || 
+                                     item.element.toLowerCase().includes(searchKeyword) || 
+                                     item.description.toLowerCase().includes(searchKeyword);
+
+                return matchLevel && matchCat && matchElement && matchKeyword;
+            });
+
+            document.getElementById('matching-count').innerText = filteredData.length;
+
+            renderGrid(filteredData);
+            renderTable(filteredData);
+            renderLevelSummaries();
+        }
+
+        function renderLevelSummaries() {
+            const target = document.getElementById('level-summaries-container');
+            const summaryItems = frameworkData.filter(item => item.category === "Summary" && selectedLevels.includes(item.level));
+
+            if (summaryItems.length === 0) {
+                target.innerHTML = '';
+                return;
+            }
+
+            target.innerHTML = `
+                <div class="bg-gradient-to-r from-scottish-50 to-slate-100 rounded-xl p-5 border border-slate-200/80">
+                    <h4 class="text-xs font-bold uppercase text-scottish-800 tracking-wider mb-3">Level Focus Summaries</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${summaryItems.map(item => `
+                            <div class="bg-white p-3 rounded-lg border border-slate-200/50 flex flex-col justify-between">
+                                <span class="text-xs font-bold text-scottish-700 mb-1">${item.level}</span>
+                                <p class="text-xs italic text-slate-600 leading-relaxed">"${item.description}"</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function changeView(mode) {
+            viewMode = mode;
+            const gridContainer = document.getElementById('framework-target-grid');
+            const tableContainer = document.getElementById('framework-target-table');
+            const btnGrid = document.getElementById('btn-view-grid');
+            const btnTable = document.getElementById('btn-view-table');
+
+            if (mode === 'grid') {
+                gridContainer.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                btnGrid.className = "px-3 py-1 rounded-md text-xs font-medium transition bg-white text-scottish-800 shadow-sm";
+                btnTable.className = "px-3 py-1 rounded-md text-xs font-medium transition text-slate-600 hover:text-slate-900";
+            } else {
+                gridContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                btnGrid.className = "px-3 py-1 rounded-md text-xs font-medium transition text-slate-600 hover:text-slate-900";
+                btnTable.className = "px-3 py-1 rounded-md text-xs font-medium transition bg-white text-scottish-800 shadow-sm";
+            }
+        }
+
+        const categoryThemes = {
+            "Understand": {
+                badge: "bg-sky-50 text-sky-800 border-sky-100",
+                accent: "border-sky-500",
+                dot: "bg-sky-500"
+            },
+            "Know": {
+                badge: "bg-amber-50 text-amber-800 border-amber-100",
+                accent: "border-amber-500",
+                dot: "bg-amber-500"
+            },
+            "Do": {
+                badge: "bg-rose-50 text-rose-800 border-rose-100",
+                accent: "border-rose-500",
+                dot: "bg-rose-500"
+            }
+        };
+
+        function renderGrid(data) {
+            const target = document.getElementById('framework-target-grid');
+            if (data.length === 0) {
+                target.innerHTML = `
+                    <div class="col-span-full text-center py-16 bg-white rounded-xl border border-slate-200">
+                        <svg class="w-12 h-12 mx-auto text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <p class="font-semibold text-slate-700">No outcomes found</p>
+                        <p class="text-sm text-slate-500 mt-1">Try resetting your filters or modifying search keywords.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            target.innerHTML = data.map((item, idx) => {
+                const theme = categoryThemes[item.category];
+                const isInCart = builderCart.some(c => c.element === item.element && c.level === item.level);
+                
+                return `
+                    <div class="bg-white rounded-xl shadow-sm hover:shadow-md border-l-4 ${theme.accent} border-slate-200 p-5 flex flex-col justify-between transition relative group">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">${item.level}</span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${theme.badge}">${item.category}</span>
+                            </div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-2 group-hover:text-scottish-800 transition">${item.element}</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-4">${item.description}</p>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-slate-100 pt-3">
+                            <span class="text-[10px] text-slate-400 font-medium">Curricular Indicator</span>
+                            <button onclick="toggleCartItem('${encodeURIComponent(JSON.stringify(item))}')" class="inline-flex items-center gap-1 text-[11px] font-semibold text-scottish-600 hover:text-scottish-800 transition focus:outline-none">
+                                ${isInCart ? `
+                                    <span class="text-green-600 flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                        Added to Guide
+                                    </span>
+                                ` : `
+                                    <span class="flex items-center gap-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                        Add to Builder
+                                    </span>
+                                `}
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderTable(data) {
+            const target = document.getElementById('framework-target-table');
+            if (data.length === 0) {
+                target.innerHTML = '';
+                return;
+            }
+
+            target.innerHTML = `
+                <table class="min-w-full divide-y divide-slate-200">
+                    <thead class="bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Level</th>
+                            <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Category</th>
+                            <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Element</th>
+                            <th scope="col" class="px-6 py-3.5 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Description</th>
+                            <th scope="col" class="px-6 py-3.5 text-right text-xs font-bold text-slate-500 uppercase tracking-wider">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-slate-100">
+                        ${data.map(item => {
+                            const theme = categoryThemes[item.category];
+                            const isInCart = builderCart.some(c => c.element === item.element && c.level === item.level);
+                            return `
+                                <tr class="hover:bg-slate-50/80 transition">
+                                    <td class="px-6 py-4 whitespace-nowrap text-xs font-bold text-slate-500">${item.level}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-xs">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${theme.badge}">${item.category}</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-xs font-bold text-slate-800">${item.element}</td>
+                                    <td class="px-6 py-4 text-xs text-slate-600 max-w-sm whitespace-normal leading-relaxed">${item.description}</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-xs">
+                                        <button onclick="toggleCartItem('${encodeURIComponent(JSON.stringify(item))}')" class="text-scottish-600 hover:text-scottish-800 font-bold transition">
+                                            ${isInCart ? 'Remove' : 'Add to Builder'}
+                                        </button>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Add all filtered items into the builder workspace
+        function addAllToBuilder() {
+            const searchKeyword = document.getElementById('search').value.toLowerCase().trim();
+            const filteredData = frameworkData.filter(item => {
+                if (item.category === "Summary") return false;
+                const matchLevel = selectedLevels.includes(item.level);
+                const matchCat = selectedCategories.includes(item.category);
+                const matchElement = selectedElements.length === 0 || selectedElements.includes(item.element);
+                const matchKeyword = !searchKeyword || 
+                                     item.element.toLowerCase().includes(searchKeyword) || 
+                                     item.description.toLowerCase().includes(searchKeyword);
+                return matchLevel && matchCat && matchElement && matchKeyword;
+            });
+
+            filteredData.forEach(item => {
+                const alreadyExists = builderCart.some(c => c.element === item.element && c.level === item.level);
+                if (!alreadyExists) {
+                    builderCart.push({ ...item, customNotes: '' });
+                }
+            });
+
+            saveBuilderCart();
+            applyFilters();
+            renderBuilderWorkspace();
+        }
+
+        // Cart State & Action Builders
+        function toggleCartItem(encodedObj) {
+            const item = JSON.parse(decodeURIComponent(encodedObj));
+            const existingIdx = builderCart.findIndex(c => c.element === item.element && c.level === item.level);
+
+            if (existingIdx > -1) {
+                builderCart.splice(existingIdx, 1);
+            } else {
+                builderCart.push({ ...item, customNotes: '' });
+            }
+
+            saveBuilderCart();
+            applyFilters();
+            renderBuilderWorkspace();
+        }
+
+        function saveBuilderCart() {
+            localStorage.setItem('scottish_ai_guide_cart', JSON.stringify(builderCart));
+            updateCartBadge();
+        }
+
+        function loadBuilderCart() {
+            const saved = localStorage.getItem('scottish_ai_guide_cart');
+            if (saved) {
+                builderCart = JSON.parse(saved);
+            }
+            updateCartBadge();
+            renderBuilderWorkspace();
+        }
+
+        function updateCartBadge() {
+            document.getElementById('cart-count-badge').innerText = builderCart.length;
+        }
+
+        function removeCartItem(idx) {
+            builderCart.splice(idx, 1);
+            saveBuilderCart();
+            applyFilters();
+            renderBuilderWorkspace();
+        }
+
+        function updateNotes(idx, value) {
+            builderCart[idx].customNotes = value;
+            localStorage.setItem('scottish_ai_guide_cart', JSON.stringify(builderCart));
+        }
+
+        function renderBuilderWorkspace() {
+            const target = document.getElementById('builder-cards-container');
+            if (builderCart.length === 0) {
+                target.innerHTML = `
+                    <div class="text-center py-12 text-slate-400 border border-dashed border-slate-800 rounded-xl">
+                        <svg class="w-10 h-10 mx-auto text-slate-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        <p class="text-sm font-semibold">Your Builder is empty</p>
+                        <p class="text-xs text-slate-500 mt-1">Select outcomes from the framework matrix to assemble your custom resource.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            target.innerHTML = `
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs text-slate-400 font-medium">${builderCart.length} item(s) selected for compilation</span>
+                    <button onclick="clearAllBuilder()" class="text-xs text-red-400 hover:text-red-300 transition underline">Clear All</button>
+                </div>
+                <div class="space-y-4 max-h-[500px] overflow-y-auto custom-scrollbar pr-2">
+                    ${builderCart.map((item, idx) => {
+                        const theme = categoryThemes[item.category];
+                        return `
+                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex flex-col md:flex-row gap-4 items-start justify-between">
+                                <div class="space-y-1.5 flex-grow">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">${item.level}</span>
+                                        <span class="px-2 py-0.2 rounded-full text-[9px] font-bold border ${theme.badge}">${item.category}</span>
+                                    </div>
+                                    <h5 class="text-sm font-bold text-white">${item.element}</h5>
+                                    <p class="text-xs text-slate-400 leading-relaxed">${item.description}</p>
+                                    
+                                    <!-- Custom Notes Field -->
+                                    <div class="pt-3">
+                                        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-wide mb-1" for="notes-${idx}">Pedagogical Notes / Assessment Ideas</label>
+                                        <textarea id="notes-${idx}" oninput="updateNotes(${idx}, this.value)" placeholder="e.g. Will use Bebras tasks to evaluate or Scratch for practical building..." class="w-full bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-slate-300 focus:outline-none focus:ring-1 focus:ring-indigo-500">${item.customNotes || ''}</textarea>
+                                    </div>
+                                </div>
+                                <button onclick="removeCartItem(${idx})" class="text-slate-500 hover:text-slate-300 p-1 rounded-md hover:bg-slate-800 transition shrink-0" title="Remove Outcome">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function clearAllBuilder() {
+            if (confirm("Are you sure you want to clear your custom builder workspace?")) {
+                builderCart = [];
+                saveBuilderCart();
+                applyFilters();
+                renderBuilderWorkspace();
+            }
+        }
+
+        function scrollToBuilder() {
+            document.getElementById('custom-builder').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Export Functionality
+        function exportGuide(format) {
+            if (builderCart.length === 0) {
+                alert("Please add at least one outcome to compile your guide first!");
+                return;
+            }
+
+            const docTitle = document.getElementById('builder-title').value.trim() || "AI Literacy Guide";
+            const docMeta = document.getElementById('builder-meta').value.trim() || "Curriculum Planner Output";
+
+            if (format === 'markdown') {
+                let mdContent = `# ${docTitle}\n`;
+                mdContent += `**Target Group/Focus**: ${docMeta}\n`;
+                mdContent += `*Generated via A.I. Literacy in Scottish Education Technical Framework Guide on ${new Date().toLocaleDateString()}*\n\n---\n\n`;
+
+                builderCart.forEach((item, idx) => {
+                    mdContent += `### ${idx + 1}. ${item.element} (${item.level})\n`;
+                    mdContent += `- **Category**: ${item.category}\n`;
+                    mdContent += `- **Core Definition**: ${item.description}\n`;
+                    if (item.customNotes) {
+                        mdContent += `- **Assessment & Planning Notes**:\n  > ${item.customNotes.replace(/\n/g, '\n  > ')}\n`;
+                    }
+                    mdContent += `\n`;
+                });
+
+                downloadFile(mdContent, `${docTitle.toLowerCase().replace(/\s+/g, '_')}.md`, 'text/markdown');
+            } else if (format === 'json') {
+                const dataStr = JSON.stringify({
+                    title: docTitle,
+                    metadata: docMeta,
+                    exportDate: new Date().toISOString(),
+                    items: builderCart
+                }, null, 2);
+                downloadFile(dataStr, `${docTitle.toLowerCase().replace(/\s+/g, '_')}.json`, 'application/json');
+            }
+        }
+
+        function downloadFile(content, fileName, contentType) {
+            const a = document.createElement("a");
+            const file = new Blob([content], { type: contentType });
+            a.href = URL.createObjectURL(file);
+            a.download = fileName;
+            a.click();
+            URL.revokeObjectURL(a.href);
+        }
+
+        // Sync and setup content layout before printing
+        window.onbeforeprint = function() {
+            const docTitle = document.getElementById('builder-title').value.trim() || "AI Literacy Guide";
+            const docMeta = document.getElementById('builder-meta').value.trim() || "Curriculum Planner Output";
+            
+            document.getElementById('print-doc-title').innerText = docTitle;
+            document.getElementById('print-doc-meta').innerText = `${docMeta} — Compiled on ${new Date().toLocaleDateString()}`;
+            
+            const target = document.getElementById('print-doc-content');
+            if (builderCart.length === 0) {
+                target.innerHTML = `<p class="italic text-slate-500">Your custom guide workspace was empty at the time of printing.</p>`;
+            } else {
+                target.innerHTML = builderCart.map((item, idx) => `
+                    <div class="border-b border-slate-300 pb-4">
+                        <h3 class="text-lg font-bold text-slate-900">${idx + 1}. ${item.element}</h3>
+                        <div class="flex gap-4 text-xs font-semibold text-slate-500 my-1">
+                            <span>Level: ${item.level}</span>
+                            <span>Category: ${item.category}</span>
+                        </div>
+                        <p class="text-sm text-slate-700 leading-relaxed mt-1">${item.description}</p>
+                        ${item.customNotes ? `
+                            <div class="mt-2.5 p-3 bg-slate-100 rounded border border-slate-200">
+                                <span class="block text-xs font-bold text-slate-600 uppercase">My Planning & Assessment Notes:</span>
+                                <p class="text-xs text-slate-800 leading-relaxed mt-1">${item.customNotes}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                `).join('');
+            }
+        };
+    </script>
+</body>
+</html>
